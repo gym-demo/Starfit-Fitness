@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starfit Fitness | Best Gym in Bommanahalli | Unisex Gym Bangalore</title>
+    <meta name="description" content="Starfit Fitness is a premium unisex fitness studio in Bommanahalli, Bangalore. Strength training, cardio, personal training, and online classes with expert guidance.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Animate On Scroll -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <style>
+        :root {
+            --primary: #E63946;
+            --accent: #F77F00;
+            --dark: #050505;
+            --surface: #121212;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text-main: #FFFFFF;
+            --text-white: white;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Syncopate', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* --- Navbar --- */
+        .navbar {
+            padding: 1.2rem 0;
+            transition: 0.4s all ease;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            background: rgba(0,0,0,0.95);
+        }
+        .navbar-brand {
+            font-size: 1.3rem;
+            color: var(--primary) !important;
+            letter-spacing: -1px;
+        }
+        .nav-link {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-main) !important;
+            margin: 0 10px;
+            text-transform: uppercase;
+        }
+        .nav-link:hover { color: var(--accent) !important; }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: #000;
+            padding-top: 80px;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 20%, transparent 100%);
+            z-index: 1;
+        }
+        .hero-img {
+            position: absolute;
+            top: 0; right: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+            z-index: 0;
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-white);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- Buttons --- */
+        .btn-premium {
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            padding: 18px 35px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-premium:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(230, 57, 70, 0.4);
+            color: #fff;
+        }
+        .btn-outline-white {
+            border: 2px solid #fff;
+            color: #fff;
+            padding: 16px 33px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-outline-white:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* --- Trust Badges --- */
+        .trust-badge {
+            background: rgba(255,255,255,0.05);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 5px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- Sections --- */
+        .section-padding { padding: clamp(80px, 12vw, 150px) 0; }
+        .section-title {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+        .title-accent { color: var(--primary); }
+
+        /* --- Cards --- */
+        .service-card {
+            background: var(--surface);
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+            height: 100%;
+        }
+        .service-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+        .service-card i {
+            font-size: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        /* --- Facilities List --- */
+        .facility-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .facility-item i { color: var(--primary); font-size: 1.2rem; }
+
+        /* --- Membership Plans --- */
+        .pricing-card {
+            background: #0a0a0a;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 50px 30px;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card.featured {
+            border: 2px solid var(--primary);
+            background: var(--surface);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        .pricing-card h3 { font-size: 1.5rem; margin-bottom: 20px; }
+
+        /* --- Gallery --- */
+        .gallery-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 0.5s;
+            cursor: pointer;
+        }
+        .gallery-img:hover { filter: grayscale(0%); transform: scale(1.03); }
+
+        /* --- Contact --- */
+        .contact-box {
+            background: var(--surface);
+            padding: clamp(30px, 5vw, 60px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .form-control, .form-select {
+            background: rgba(255,255,255,0.03) !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: #fff !important;
+            padding: 15px !important;
+            border-radius: 0;
+            margin-bottom: 20px;
+        }
+        .form-control:focus { border-color: var(--primary) !important; box-shadow: none; }
+
+        /* --- Floating UI --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        /* --- Responsive Tweaks --- */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: #000;
+                padding: 20px;
+                margin-top: 15px;
+            }
+            .hero { text-align: center; }
+            .hero-overlay { background: rgba(0,0,0,0.8); }
+            .hero p { margin: 0 auto 2.5rem; }
+            .pricing-card.featured { transform: none; }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100">
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/918904291975" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">STARFIT<span class="fw-light">FITNESS</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#facilities">Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#online">Online Classes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#plans">Plans</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a href="tel:08904291975" class="btn-premium py-2 px-4" style="font-size: 0.7rem;">Call Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <img src="https://lh3.googleusercontent.com/p/AF1QipNDNJuMGrk3sL4T_Te8Wys6lPuWJS7GkoOam6jd=s1360-w1360-h1020-rw" class="hero-img" alt="Gym Workout">
+        <div class="container hero-content">
+            <div class="row">
+                <div class="col-lg-10" data-aos="fade-up">
+                    <h1 class="text-white">TRAIN <span class="title-accent">STRONG.</span><br>STAY FIT. JOIN <br>STARFIT.</h1>
+                    <p>Bommanahalli's premier unisex fitness destination. Whether you want to lose weight, gain muscle, or train from home, we provide expert guidance for every goal.</p>
+                    <div class="d-flex flex-wrap gap-3 mb-5 justify-content-center justify-content-lg-start">
+                        <a href="#contact" class="btn-premium">Book Free Trial</a>
+                        <a href="tel:08904291975" class="btn-outline-white">Call Now</a>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+                        <div class="trust-badge"><i class="fas fa-venus-mars"></i> Unisex Gym</div>
+                        <div class="trust-badge"><i class="fas fa-video"></i> Online Classes</div>
+                        <div class="trust-badge"><i class="fas fa-user-check"></i> Personal Training</div>
+                        <div class="trust-badge"><i class="fas fa-clock"></i> Flexible Timings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?q=80&w=2072" class="img-fluid rounded" alt="Fitness Transformation">
+                        <div class="position-absolute bottom-0 end-0 bg-danger p-4 translate-middle-y d-none d-md-block">
+                            <h2 class="mb-0 text-white">Elite</h2>
+                            <small>Fitness Studio</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h2 class="section-title">THE <span>STARFIT</span><br>WAY</h2>
+                    <p class="text-white fs-5 mb-4">Starfit Fitness is more than just a gym; it's a lifestyle transformation hub located in the heart of Bommanahalli, Bengaluru.</p>
+                    <p class="text-white mb-4">Our premium unisex studio is designed to foster discipline, build confidence, and deliver results. We specialize in strength training, high-intensity cardio, and personalized nutritional guidance, ensuring that every member—from beginner to athlete—has a clear roadmap to success.</p>
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <h4 class="fw-bold"><i class="fas fa-check-circle text-danger me-2"></i> Results Focus</h4>
+                            <p class="small text-white">Focused on real body transformations.</p>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="fw-bold"><i class="fas fa-check-circle text-danger me-2"></i> Community</h4>
+                            <p class="small text-white">A supportive unisex environment for all.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding bg-black">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">OUR <span>SERVICES</span></h2>
+                <p class="text-white">Comprehensive fitness solutions tailored to your unique biology.</p>
+            </div>
+            <div class="row g-4">
+                <!-- Strength -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <i class="fas fa-dumbbell"></i>
+                        <h3>Strength Zone</h3>
+                        <p class="text-white">Heavy-duty resistance training for muscle hypertrophy and functional power.</p>
+                    </div>
+                </div>
+                <!-- Cardio -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Cardio Training</h3>
+                        <p class="text-white">High-intensity metabolic conditioning to boost endurance and torch calories.</p>
+                    </div>
+                </div>
+                <!-- PT -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Personal Training</h3>
+                        <p class="text-white">1-on-1 coaching with certified trainers for rapid results and injury prevention.</p>
+                    </div>
+                </div>
+                <!-- Online -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <i class="fas fa-laptop"></i>
+                        <h3>Online Classes</h3>
+                        <p class="text-white">Guided workouts from our experts delivered straight to your living room.</p>
+                    </div>
+                </div>
+                <!-- Weight Loss -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-card">
+                        <i class="fas fa-fire-alt"></i>
+                        <h3>Weight Loss</h3>
+                        <p class="text-white">Science-based nutrition and exercise plans specifically for fat reduction.</p>
+                    </div>
+                </div>
+                <!-- Diet -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-card">
+                        <i class="fas fa-apple-alt"></i>
+                        <h3>Diet Guidance</h3>
+                        <p class="text-white">Personalized macros and meal plans to fuel your specific fitness journey.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="section-title">WORLD CLASS <span>FACILITIES</span></h2>
+                    <p class="text-white mb-4">We've invested in the best infrastructure to ensure your workout is productive and safe.</p>
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <div class="facility-item"><i class="fas fa-bolt"></i> Pro Equipment</div>
+                            <div class="facility-item"><i class="fas fa-compress-arrows-alt"></i> Spacious Area</div>
+                            <div class="facility-item"><i class="fas fa-wind"></i> Air Conditioned</div>
+                            <div class="facility-item"><i class="fas fa-lock"></i> Secured Lockers</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="facility-item"><i class="fas fa-users"></i> Expert Trainers</div>
+                            <div class="facility-item"><i class="fas fa-shield-alt"></i> Clean Environment</div>
+                            <div class="facility-item"><i class="fas fa-clock"></i> 5:30 AM Opening</div>
+                            <div class="facility-item"><i class="fas fa-wifi"></i> Free Guest WiFi</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070" class="img-fluid rounded shadow-lg" alt="Gym Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Classes Banner -->
+    <section id="online" class="section-padding" style="background: var(--gradient);">
+        <div class="container text-center text-white" data-aos="zoom-in">
+            <h2 class="brand-font mb-4">TRAIN FROM ANYWHERE</h2>
+            <p class="fs-5 mb-5 opacity-75">Can't make it to Bommanahalli? Join our live interactive online classes with professional trainers.</p>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-3"><i class="fas fa-home fa-2x mb-3"></i><h5>Home Training</h5></div>
+                <div class="col-md-3"><i class="fas fa-mobile-alt fa-2x mb-3"></i><h5>App Guided</h5></div>
+                <div class="col-md-3"><i class="fas fa-calendar-alt fa-2x mb-3"></i><h5>Flexible Times</h5></div>
+            </div>
+            <a href="https://wa.me/918904291975" class="btn-outline-white mt-5">Inquire Online Classes</a>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="plans" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">CHOOSE YOUR <span>PLAN</span></h2>
+                <p class="text-white">Flexible memberships with no hidden costs.</p>
+            </div>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pricing-card">
+                        <h3>Monthly</h3>
+                        <div class="my-4"><i class="fas fa-dumbbell text-danger fa-3x"></i></div>
+                        <ul class="list-unstyled text-white mb-5">
+                            <li>Gym Access</li>
+                            <li>General Coaching</li>
+                            <li>Locker Access</li>
+                            <li class="text-decoration-line-through">Diet Consultation</li>
+                        </ul>
+                        <a href="#contact" class="btn-outline-white w-100">Contact for Price</a>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-card featured">
+                        <div class="badge bg-danger position-absolute top-0 end-0 m-3 px-3">POPULAR</div>
+                        <h3>Quarterly</h3>
+                        <div class="my-4"><i class="fas fa-bolt text-danger fa-3x"></i></div>
+                        <ul class="list-unstyled text-white mb-5">
+                            <li>Gym Access</li>
+                            <li>Body Assessment</li>
+                            <li>1 PT Session Free</li>
+                            <li>Basic Diet Plan</li>
+                        </ul>
+                        <a href="#contact" class="btn-premium w-100">Contact for Price</a>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="pricing-card">
+                        <h3>Annual</h3>
+                        <div class="my-4"><i class="fas fa-crown text-danger fa-3x"></i></div>
+                        <ul class="list-unstyled text-white mb-5">
+                            <li>Unrestricted Access</li>
+                            <li>Custom Diet Plan</li>
+                            <li>Personalized Roadmap</li>
+                            <li>Progress Tracking</li>
+                        </ul>
+                        <a href="#contact" class="btn-outline-white w-100">Contact for Price</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding bg-black">
+        <div class="container-fluid p-0">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">THE <span>SQUAD</span></h2>
+            </div>
+            <div class="row g-0">
+                <div class="col-md-4 col-6"><img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGHkoQiWOE3DdKO5gjFVI90Rm86llOYxkgoboC7UeOW8oHXYZh9_YS6tvG_Ps1QivwE0iZrnTnzOvhEnS4qv9ocTceqH2Bqg-J75m6_a-_Ee6WHfxGNoOq-bUyQALnLcrgdwANN=s1360-w1360-h1020-rw" class="gallery-img" alt="Gym"></div>
+                <div class="col-md-4 col-6"><img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=2070" class="gallery-img" alt="Cardio"></div>
+                <div class="col-md-4 col-6"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1974" class="gallery-img" alt="Strength"></div>
+                <div class="col-md-4 col-6"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=2069" class="gallery-img" alt="Training"></div>
+                <div class="col-md-4 col-6"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=1974" class="gallery-img" alt="Women Fitness"></div>
+                <div class="col-md-4 col-6"><img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEYci2UpTaQr7hnwoGlJp2LRKpaJVqrFKFTSpU7N4WIzq0_leK5tlLdOZbNrB8YmxFpuAXfifpgLDTe8TeTsM1o-54zIK2HUktUU6Amr-I38Sbd-wzV2m-0u2Ap05Nw9S0z2Q7d=s1360-w1360-h1020-rw" class="gallery-img" alt="Online Class"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">MEMBER <span>STORIES</span></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="service-card text-center">
+                        <p class="fst-italic text-white">"Best gym in Bommanahalli. The trainers are actually knowledgeable and helpful."</p>
+                        <h6 class="mt-4 fw-bold">— Rahul S.</h6>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card text-center">
+                        <p class="fst-italic text-white">"Being a woman, safety was my priority. Starfit has a great professional vibe."</p>
+                        <h6 class="mt-4 fw-bold">— Priya M.</h6>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card text-center">
+                        <p class="fst-italic text-white">"Lost 12kgs in 4 months with their weight loss guidance. Highly recommended!"</p>
+                        <h6 class="mt-4 fw-bold">— Amit K.</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-black">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <h2 class="section-title">GET IN <span>TOUCH</span></h2>
+                    <div class="mt-5">
+                        <div class="facility-item"><i class="fas fa-map-marker-alt"></i> 2nd Floor, 543/2, Kodichikkanahalli Main Rd, Above HDFC & Canara ATM, Bommanahalli, Bengaluru 560068</div>
+                        <div class="facility-item"><i class="fas fa-phone-alt"></i> 089042 91975</div>
+                        <div class="facility-item"><i class="fas fa-envelope"></i> starfitfitness@gmail.com</div>
+                        <div class="facility-item mt-4"><i class="fas fa-clock"></i> Mon-Sat: 5:30 AM – 10:00 PM (Sunday Closed)</div>
+                    </div>
+                    <div class="mt-5">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.06644026363!2d77.62002367507525!3d12.903450387405786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae15cd38479e09%3A0xc3924f0c40698183!2sStarfit%20Fitness!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="contact-box">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6"><input type="text" id="name" class="form-control" placeholder="YOUR NAME" required></div>
+                                <div class="col-md-6"><input type="tel" id="phone" class="form-control" placeholder="PHONE NUMBER" required></div>
+                                <div class="col-12">
+                                    <select id="goal" class="form-select">
+                                        <option selected disabled>SELECT GOAL</option>
+                                        <option>Weight Loss</option>
+                                        <option>Muscle Gain</option>
+                                        <option>Personal Training</option>
+                                        <option>Online Classes</option>
+                                    </select>
+                                </div>
+                                <div class="col-12"><textarea id="message" class="form-control" rows="5" placeholder="MESSAGE (OPTIONAL)"></textarea></div>
+                                <div class="col-12"><button type="submit" class="btn-premium w-100">Claim Free Trial</button></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 border-top border-dark text-center bg-dark">
+        <div class="container">
+            <h4 class="brand-font text-danger mb-3">STARFIT FITNESS</h4>
+            <p class="text-white small">Best Gym in Bommanahalli | Unisex Gym in Bangalore</p>
+            <div class="d-flex justify-content-center gap-4 my-4">
+                <a href="#" class="text-white opacity-50"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#" class="text-white opacity-50"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#" class="text-white opacity-50"><i class="fab fa-youtube fa-lg"></i></a>
+            </div>
+            <p class="x-small opacity-25">© 2024 STARFIT FITNESS STUDIO. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({ duration: 1000, once: true });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling Logic
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+                // Close mobile menu on click
+                const navbarToggler = document.querySelector('.navbar-toggler');
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    navbarToggler.click();
+                }
+            });
+        });
+
+        // Form Validation & Interaction
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const name = document.getElementById('name').value;
+            
+            // Simple visual feedback
+            btn.innerHTML = "<i class='fas fa-spinner fa-spin'></i> SENDING...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = "INQUIRY SENT! <i class='fas fa-check'></i>";
+                btn.style.background = "#25d366";
+                alert(`Thank you ${name}! We will call you within 24 hours to confirm your free trial.`);
+                this.reset();
+                
+                setTimeout(() => {
+                    btn.innerHTML = "Claim Free Trial";
+                    btn.style.background = "";
+                    btn.disabled = false;
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
